@@ -1,18 +1,31 @@
-# React
+# MANNA UI
 
-## You need to run following
+Use Node.js 22. From the repository root:
 
-### Dependency Installation
-Run `yarn` or `npm i` or `bun i` to installed all dependencies
+```sh
+cd ui
+npm ci
+cp .env.example .env
+```
 
-### Development Server
+Fill in `.env` with your environment's public Auth0 settings, Stripe publishable
+key, and API URL, then run `npm run dev`. The Auth0 audience must be the API
+identifier, not the website URL. Local `.env` files are ignored by Git.
 
-Run `yarn dev` or `npm run dev` or `bun run dev` to run development server
+## Styling
 
-### Create Production Build
+Vite automatically loads the tracked `postcss.config.cjs` and
+`tailwind.config.cjs` files. They compile `src/index.css` into Tailwind utilities,
+DaisyUI components, and the site's fonts, colors, and responsive spacing. All
+required styling dependencies are included in `package.json` and the lockfile;
+no stylesheet download or separate CSS build command is needed.
 
-Run `yarn build` or `npm run build` or `bun run build` to build a production grade assets
+Keep the `.cjs` extensions: the repository ignores `.js` files. If you change
+these configuration files while Vite is running, restart the development server.
+The Figtree font is loaded from Google Fonts and uses a sans-serif fallback
+when unavailable.
 
-### Preview a Build
+## Production build
 
-Run `yarn preview` or `npm run preview` or `bun run preview` to preview of build
+Run `npm run build` to generate the app and compiled styles in `build/`.
+Run `npm run preview` to preview that build locally.
