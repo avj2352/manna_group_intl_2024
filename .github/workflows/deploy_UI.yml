@@ -1,0 +1,72 @@
+name: deploy_UI
+
+on:
+  pull_request:
+    branches: [master]
+    types: [closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ui-master
+  cancel-in-progress: false
+
+jobs:
+  deploy_UI:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out merged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # Stage 1: Install dependencies, build the UI, and transfer it to AWS.
+      - name: Install UI dependencies
+        working-directory: ui
+        run: bun install
+
+      - name: Install AWS dependencies
+        working-directory: aws
+        run: npm install
+
+      - name: Remove previous UI build
+        working-directory: ui
+        run: rm -rf build
+
+      - name: Remove previous AWS build
+        working-directory: aws
+        run: rm -rf build
+
+      - name: Build UI
+        working-directory: ui
+        run: bun run build
+
+      - name: Transfer UI build to AWS
+        working-directory: ui
+        run: |
+          mv build ../aws/
+          echo 'build transfer complete !!'
+
+      # Stage 2: Authenticate and deploy the site stack.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_ACCESS_SECRET_KEY }}
+          aws-region: us-east-1
+
+      - name: Deploy MannaGroupIntlAppSiteStack
+        working-directory: aws
+        run: npm run cdk -- deploy MannaGroupIntlAppSiteStack --exclusively --require-approval never
