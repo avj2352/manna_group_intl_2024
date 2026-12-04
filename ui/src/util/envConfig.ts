@@ -4,7 +4,7 @@
  */
 
 // app
-export const VITE_APP_VERSION = import.meta.env.VITE_APP_VERSION || "3.0.0";
+export const VITE_APP_VERSION = import.meta.env.VITE_APP_VERSION || "3.0.1";
 
 // oauth2.0
 export const VITE_AUTH0_DOMAIN = import.meta.env.VITE_AUTH0_DOMAIN || "";

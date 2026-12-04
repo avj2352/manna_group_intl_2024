@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v3.0.1
+- 12/03/2026
+- Release: Align UI, API, infrastructure, package metadata, and displayed app version to 3.0.1 for validation of deployment after a PR merges into master
+
 ## v3.0.0
 - 12/03/2026
 - Release: Align UI, API, infrastructure, package metadata, and displayed app version to 3.0.0

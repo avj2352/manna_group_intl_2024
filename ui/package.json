@@ -2,7 +2,7 @@
   "name": "manna_grp_intl",
   "description": "manna group internation ecommerce react app",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
