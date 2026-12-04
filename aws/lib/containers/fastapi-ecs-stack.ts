@@ -22,6 +22,7 @@ export class ApiEcsStack extends cdk.Stack {
     // Build Docker image from local Dockerfile
     const image = new ecr_assets.DockerImageAsset(this, 'MannaGrpIntlApiImage', {
       directory: '../api',
+      file: 'dockerfile',
     });
 
     // Create a secret in Secrets Manager
