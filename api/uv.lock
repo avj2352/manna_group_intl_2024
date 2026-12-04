@@ -588,7 +588,7 @@ wheels = [
 
 [[package]]
 name = "manna-ecommerce"
-version = "0.6.0"
+version = "3.0.0"
 source = { virtual = "." }
 dependencies = [
     { name = "boto3" },

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v3.0.0
+- 12/03/2026
+- Release: Align UI, API, infrastructure, package metadata, and displayed app version to 3.0.0
+- UI: Restore tracked Tailwind and PostCSS configuration so fresh clones generate the deployed site styling
+- UI: Document local setup and correct authentication configuration for admin role lookup
+- CI: Inject GitHub Actions secrets into the UI build and fail early when required configuration is missing
+
 ## v2.5.6
 - 10/14/2026
 - UI: Updated Careers page content and styling

@@ -51,7 +51,22 @@ jobs:
 
       - name: Build UI
         working-directory: ui
-        run: bun run build
+        env:
+          VITE_APP_VERSION: ${{ secrets.VITE_APP_VERSION }}
+          VITE_AUTH0_DOMAIN: ${{ secrets.VITE_AUTH0_DOMAIN }}
+          VITE_AUTH0_CLIENT: ${{ secrets.VITE_AUTH0_CLIENT }}
+          VITE_AUTH0_AUDIENCE: ${{ secrets.VITE_AUTH0_AUDIENCE }}
+          VITE_STRIPE_KEY: ${{ secrets.VITE_STRIPE_KEY }}
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+        run: |
+          # Fail before building if a required repository secret is missing.
+          for name in VITE_APP_VERSION VITE_AUTH0_DOMAIN VITE_AUTH0_CLIENT VITE_AUTH0_AUDIENCE VITE_STRIPE_KEY VITE_API_URL; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing required GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+          bun run build
 
       - name: Transfer UI build to AWS
         working-directory: ui
